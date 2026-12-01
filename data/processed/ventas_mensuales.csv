@@ -33,6 +33,7 @@ mes,serie,venta_usd
 2026-08-01,Curación,98478.87
 2026-09-01,Curación,90395.14
 2026-10-01,Curación,109173.64
+2026-11-01,Curación,62762.29
 2024-01-01,Diagnóstico,20387.9
 2024-02-01,Diagnóstico,47530.29
 2024-03-01,Diagnóstico,39788.09
@@ -67,6 +68,7 @@ mes,serie,venta_usd
 2026-08-01,Diagnóstico,96339.89
 2026-09-01,Diagnóstico,69432.49
 2026-10-01,Diagnóstico,75714.47
+2026-11-01,Diagnóstico,58562.91
 2024-01-01,Infusión,122834.46
 2024-02-01,Infusión,182640.72
 2024-03-01,Infusión,168425.33
@@ -101,6 +103,7 @@ mes,serie,venta_usd
 2026-08-01,Infusión,452493.79
 2026-09-01,Infusión,389769.0
 2026-10-01,Infusión,366846.36
+2026-11-01,Infusión,249272.36
 2024-01-01,Inyección,17093.35
 2024-02-01,Inyección,34952.72
 2024-03-01,Inyección,26487.03
@@ -135,6 +138,7 @@ mes,serie,venta_usd
 2026-08-01,Inyección,58142.18
 2026-09-01,Inyección,55668.02
 2026-10-01,Inyección,53765.28
+2026-11-01,Inyección,37790.3
 2024-01-01,Protección,148472.2
 2024-02-01,Protección,181611.08
 2024-03-01,Protección,123668.7
@@ -169,6 +173,7 @@ mes,serie,venta_usd
 2026-08-01,Protección,387881.65
 2026-09-01,Protección,257990.14
 2026-10-01,Protección,479833.36
+2026-11-01,Protección,296964.9
 2024-01-01,Total regional,336489.6
 2024-02-01,Total regional,493310.09
 2024-03-01,Total regional,411111.09
@@ -203,3 +208,4 @@ mes,serie,venta_usd
 2026-08-01,Total regional,1093336.38
 2026-09-01,Total regional,863254.79
 2026-10-01,Total regional,1085333.11
+2026-11-01,Total regional,705352.76

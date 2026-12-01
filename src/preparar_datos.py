@@ -1,6 +1,6 @@
 """Etapa 1 · Prepara la venta mensual de MedSur para pronosticar.
 
-Lee el Excel de MedSur, suma lo facturado por mes (según la fecha de factura)
+Lee el Excel vigente de MedSur (el que arma el cargador; si no existe, la base original), suma lo facturado por mes (según la fecha de factura)
 para el total regional y para cada categoría, y deja fuera el mes incompleto.
 Resultado: data/processed/ventas_mensuales.csv con columnas mes, serie, venta_usd.
 """
@@ -8,7 +8,8 @@ from pathlib import Path
 import pandas as pd
 
 RAIZ = Path(__file__).resolve().parents[1]
-EXCEL = RAIZ / "data" / "raw" / "MedSur_Regional_2024_2026.xlsx"
+VIGENTE = RAIZ / "data" / "vigente" / "MedSur_Regional.xlsx"
+EXCEL = VIGENTE if VIGENTE.exists() else RAIZ / "data" / "raw" / "MedSur_Regional_2024_2026.xlsx"
 SALIDA = RAIZ / "data" / "processed" / "ventas_mensuales.csv"
 
 
@@ -25,7 +26,8 @@ def preparar(excel: Path = EXCEL) -> pd.DataFrame:
     facturado = pedidos.dropna(subset=["Fecha factura"]).merge(productos, on="SKU")
     facturado["mes"] = pd.to_datetime(facturado["Fecha factura"]).dt.to_period("M")
 
-    corte = pd.to_datetime(pedidos["Fecha pedido"]).max().normalize()
+    info = pd.read_excel(excel, "Info").set_index("Campo")["Valor"]
+    corte = pd.to_datetime(str(info["Fecha de corte"])[:10], dayfirst=True)
     cierre = ultimo_mes_cerrado(corte)
     facturado = facturado[facturado["mes"] <= cierre]
 

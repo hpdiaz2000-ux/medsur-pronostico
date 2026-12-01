@@ -20,3 +20,17 @@
 - Estacionalidad fuerte (0,53 a 0,75): abril a septiembre sobre el promedio; noviembre a marzo bajo.
 - Tendencia débil y frenándose (+26 % en 2025, +4 % en 2026): conviene Holt-Winters con tendencia amortiguada.
 - Inyección es la serie más difícil (estacionalidad 0,53 y cae 11 % en 2026); Protección es la más ruidosa (licitaciones).
+
+## 01-dic-2026 · Etapa 1b: bóveda 2027 y cargador mensual
+
+**Hicimos**
+- `src/generar_boveda.py`: inventa las ventas del 11-nov-2026 a dic-2027 tomando las transacciones reales del mismo mes de 2025, corridas 1 o 2 años y escaladas por categoría (ritmo 2026 × supuesto 2027 × ruido ±8 %). Incluye cotizaciones, notas de crédito, gastos y metas 2027 (+6 %). Todos los supuestos quedan en la hoja *Supuestos* de la bóveda.
+- Dos sorpresas que ningún modelo puede ver: licitación grande de Protección en Chile en mayo 2027 (+45 %) y un distribuidor mediano de Infusión que deja de comprar desde septiembre 2027.
+- `src/cargador.py`: arma `data/vigente/MedSur_Regional.xlsx` = base + bóveda hasta el último día del mes elegido. Lo pedido antes del corte pero facturado después aparece abierto, como en la vida real. Con `--hasta AAAA-MM` funciona como máquina del tiempo para demos.
+- `src/preparar_datos.py` ahora lee la base vigente y toma la fecha de corte desde la hoja *Info*.
+
+**Decidimos**
+- El futuro se inventa desde transacciones reales de 2025 y no desde una fórmula, para no regalarle la competencia a ningún modelo.
+- Las metas de todo 2027 se cargan desde el inicio (en una empresa se conocen en enero).
+
+**Resultado del ensayo** (cargando hasta dic-2027): la venta 2027 queda plana contra 2026 (US$ 9,97 M contra 9,93 M) mientras la meta sube 6 % a US$ 11,0 M. Si los modelos lo detectan a tiempo, la alerta debería saltar durante el segundo semestre.
