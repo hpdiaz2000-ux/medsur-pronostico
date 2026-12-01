@@ -1,5 +1,12 @@
 """Etapa 2 · La competencia: clásicos contra IA con backtesting walk-forward.
 
+QUÉ HACE, EN PALABRAS SIMPLES
+    Es como un examen para los modelos. Se "devuelve el tiempo" a un mes del pasado, se le
+    muestran al modelo solo los datos hasta ese mes, y se le pide adivinar los 6 siguientes.
+    Como esos meses ya ocurrieron, se puede medir cuánto se equivocó. Se repite moviendo el
+    mes de corte hacia adelante (por eso "walk-forward": caminar hacia adelante), y al final
+    gana el modelo que, en promedio, se equivocó menos.
+
 En varios puntos del pasado ("orígenes"), cada modelo aprende SOLO con lo que había
 hasta ese mes y pronostica los meses siguientes que no ha visto. Después se compara
 con lo que realmente pasó. Así nadie hace trampa viendo el futuro.
@@ -41,19 +48,24 @@ COLORES = {"Ingenuo estacional": "#9C8AE0", "Holt-Winters": "#1E9E6B", "SARIMA":
            "LightGBM": "#D9822B", "Chronos-2": "#35C2B3"}
 
 
-# ---------- modelos clásicos: reciben la historia (Serie mensual) y devuelven H valores ----------
+# =========================================================================================
+# LOS MODELOS. Cada uno recibe la historia de ventas (y) y devuelve los próximos H meses.
+# =========================================================================================
 def ingenuo(y):
+    """Repite lo que se vendió el mismo mes del año anterior. Si un modelo no le gana a esto, no aporta."""
     idx = pd.date_range(y.index[-1] + pd.offsets.MonthBegin(1), periods=H, freq="MS")
     return pd.Series([y[d - pd.DateOffset(years=1)] for d in idx], idx)
 
 
 def holt_winters(y):
+    """Separa la venta en nivel, tendencia y patrón de cada mes; la tendencia se 'amortigua' para no exagerar."""
     from statsmodels.tsa.holtwinters import ExponentialSmoothing
     m = ExponentialSmoothing(y, trend="add", damped_trend=True, seasonal="add", seasonal_periods=12).fit()
     return m.forecast(H)
 
 
 def sarima(y):
+    """Explica cada mes con el mes anterior y con el mismo mes del año pasado (modelo estadístico clásico)."""
     from statsmodels.tsa.statespace.sarimax import SARIMAX
     with warnings.catch_warnings():                      # con pocos datos statsmodels avisa mucho
         warnings.simplefilter("ignore")
@@ -62,6 +74,10 @@ def sarima(y):
 
 
 def lightgbm(y):
+    """Machine learning: aprende la relación entre la venta y la de 1, 2, 3 y 12 meses antes.
+
+    Para pronosticar 6 meses lo hace de a uno: predice el mes 1, lo usa para predecir el 2, y así.
+    """
     from lightgbm import LGBMRegressor
     rezagos = [1, 2, 3, 12]
     def fila(serie, fecha):
@@ -80,6 +96,7 @@ CLASICOS = {"Ingenuo estacional": ingenuo, "Holt-Winters": holt_winters, "SARIMA
 
 
 def chronos(ventanas):
+    # La IA: no se entrena con nuestros datos. Lee cada historia y propone cómo sigue.
     """Pronostica todas las ventanas de una vez. ventanas: {(serie, origen): historia}."""
     from chronos import Chronos2Pipeline
     filas = [pd.DataFrame({"item_id": f"{s}|{o:%Y-%m}", "timestamp": y.index, "target": y.values})
@@ -91,13 +108,19 @@ def chronos(ventanas):
     return p.rename(columns={"timestamp": "mes", "0.5": "pron", "0.1": "p10", "0.9": "p90"})
 
 
+# =========================================================================================
+# LA COMPETENCIA
+# =========================================================================================
 def competir(usar_chronos=True):
+    # 1 · Leer la venta mensual y armar una tabla con una columna por serie
     df = pd.read_csv(DATOS, parse_dates=["mes"])
     ancho = df.pivot(index="mes", columns="serie", values="venta_usd").asfreq("MS")
+    # 2 · Elegir los meses de corte: desde que hay 2 años de historia hasta el penúltimo mes
     origenes = ancho.index[MIN_ENTRENA - 1: len(ancho) - 1]          # último mes visto en cada ventana
     print(f"{len(ancho)} meses · {len(origenes)} orígenes ({origenes[0]:%b %Y} a {origenes[-1]:%b %Y}) · "
           f"{ancho.shape[1]} series · hasta {H} meses adelante")
 
+    # 3 · Para cada serie y cada mes de corte, cada modelo clásico pronostica 6 meses
     filas, ventanas = [], {}
     for s in ancho:
         for o in origenes:
@@ -112,6 +135,7 @@ def competir(usar_chronos=True):
                     filas.append({"serie": s, "origen": o, "mes": d, "h": h, "modelo": nombre, "pron": v})
     pron = pd.DataFrame(filas)
 
+    # 4 · Chronos-2 pronostica todas las ventanas juntas (es más rápido así)
     if usar_chronos:
         try:
             t0 = time.time()
@@ -123,11 +147,14 @@ def competir(usar_chronos=True):
         except ImportError:
             print("Chronos-2 no está instalado: compiten solo los clásicos (ver README).")
 
+    # 5 · Comparar cada pronóstico con lo que realmente pasó y calcular el error %
+    #     (MAPE = cuánto se equivocó, en % de la venta real; menor es mejor)
     real = df.rename(columns={"venta_usd": "real"})
     pron = pron.merge(real, on=["serie", "mes"], how="inner")      # solo meses que ya ocurrieron
     pron["ape"] = (pron["pron"] - pron["real"]).abs() / pron["real"] * 100
     pron.to_csv(SAL_PRON, index=False)
 
+    # 6 · Resumir: error promedio por serie y modelo, y por distancia (1 a 6 meses adelante)
     res = (pron.groupby(["serie", "modelo", "h"])["ape"].mean().rename("mape").reset_index())
     res.to_csv(SAL_RES, index=False)
     tabla = pron.groupby(["serie", "modelo"])["ape"].mean().unstack().round(1)
@@ -140,6 +167,9 @@ def competir(usar_chronos=True):
     return ancho, pron
 
 
+# =========================================================================================
+# LA ANIMACIÓN: un cuadro por cada mes de corte, con los 5 pronósticos y el marcador
+# =========================================================================================
 def animar(ancho, pron, serie="Total regional"):
     import matplotlib
     matplotlib.use("Agg")
@@ -197,6 +227,7 @@ def animar(ancho, pron, serie="Total regional"):
     print(f"\nAnimación guardada en figuras/competencia_{nombre}.gif")
 
 
+# --- Esto corre al ejecutar "python src/competencia.py" -------------------------------------
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description="Competencia de modelos con backtesting walk-forward")
     ap.add_argument("--sin-chronos", action="store_true", help="omitir Chronos-2 (más rápido)")

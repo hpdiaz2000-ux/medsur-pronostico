@@ -6,7 +6,7 @@ Segunda parte del [tablero MedSur de ventas regionales](https://github.com/hpdia
 
 > Datos 100 % ficticios. MedSur es una distribuidora de insumos médicos inventada.
 
-🚧 **En construcción.** El avance día a día está en la [bitácora](BITACORA.md).
+🚧 **En construcción.** El avance día a día está en la [bitácora](BITACORA.md). ¿Primera vez aquí? Lee la [guía del proyecto](GUIA_DEL_PROYECTO.md).
 
 ## Lo que muestra la historia (etapa 1)
 
