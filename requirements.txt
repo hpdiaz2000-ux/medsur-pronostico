@@ -4,3 +4,4 @@ statsmodels>=0.14
 matplotlib>=3.8
 nbconvert>=7
 ipykernel>=6
+lightgbm>=4
