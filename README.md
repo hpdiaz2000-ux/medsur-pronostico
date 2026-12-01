@@ -41,4 +41,13 @@ python src/cargador.py --hasta 2027-03  # libera hasta ese mes
 python src/preparar_datos.py
 ```
 
+### Chronos-2 (la IA) corre en tu PC
+
+```bash
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+pip install chronos-forecasting
+python src/probar_chronos.py
+```
+La primera vez descarga el modelo `amazon/chronos-2` desde Hugging Face (≈ 500 MB).
+
 **Autor:** Héctor Díaz · IT Business Partner · Power BI · Ciencia de datos
