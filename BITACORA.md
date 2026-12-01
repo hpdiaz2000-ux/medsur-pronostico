@@ -34,3 +34,23 @@
 - Las metas de todo 2027 se cargan desde el inicio (en una empresa se conocen en enero).
 
 **Resultado del ensayo** (cargando hasta dic-2027): la venta 2027 queda plana contra 2026 (US$ 9,97 M contra 9,93 M) mientras la meta sube 6 % a US$ 11,0 M. Si los modelos lo detectan a tiempo, la alerta debería saltar durante el segundo semestre.
+
+## 01-dic-2026 · Etapa 2: primer veredicto de Chronos-2 (corrido en el PC de Héctor)
+
+**Prueba:** los modelos ven hasta mayo 2026 y pronostican junio a noviembre 2026 sin verlos. Chronos-2 (`amazon/chronos-2`, sin entrenar con nuestros datos) contra el ingenuo estacional (repetir el mismo mes del año anterior).
+
+| Serie | Chronos-2 (MAPE) | Ingenuo estacional (MAPE) | Real dentro de la banda 80 % | Gana |
+|---|---|---|---|---|
+| Curación | 26,1 % | 25,7 % | 5 de 6 | Ingenuo |
+| Diagnóstico | 19,3 % | 18,1 % | 5 de 6 | Ingenuo |
+| Infusión | 15,4 % | 22,6 % | 6 de 6 | Chronos-2 |
+| Inyección | 9,3 % | 24,0 % | 6 de 6 | Chronos-2 |
+| Protección | 22,5 % | 24,8 % | 4 de 6 | Chronos-2 |
+| Total regional | 14,8 % | 21,6 % | 6 de 6 | Chronos-2 |
+
+**Aprendimos**
+- Chronos-2 gana en 4 de 6 series y baja el error del total de 21,6 % a 14,8 %. Donde más gana es en Inyección (9,3 % contra 24,0 %), la serie que cae en 2026: el ingenuo repite el año pasado y la IA se da cuenta de la caída.
+- En Curación y Diagnóstico, las series más chicas, el ingenuo gana por poco.
+- La banda del 80 % contuvo el valor real 32 de 36 veces (89 %): la incertidumbre que entrega es honesta, incluso algo conservadora.
+- Ojo: es una sola ventana de 6 meses. Falta el backtesting walk-forward con varios puntos de corte y sumar Holt-Winters, SARIMA y LightGBM antes de declarar un ganador.
+- La primera corrida tardó ≈ 10 minutos por la descarga del modelo; las siguientes, segundos.
