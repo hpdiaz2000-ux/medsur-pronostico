@@ -8,20 +8,9 @@ Cada archivo hace **una sola cosa** y le pasa el resultado al siguiente, como un
 
 ## El recorrido de los datos
 
-```mermaid
-flowchart LR
-    A["data/raw<br/>Excel original<br/>(nunca se toca)"] --> C
-    B["data/boveda<br/>el futuro inventado<br/>(2026-11 a 2027-12)"] --> C
-    G["src/generar_boveda.py"] -. crea .-> B
-    C["src/cargador.py<br/>libera meses"] --> D["data/vigente<br/>Excel al día"]
-    D --> E["src/preparar_datos.py<br/>venta por mes"]
-    E --> F["data/processed<br/>ventas_mensuales.csv"]
-    F --> H["src/competencia.py<br/>5 modelos compiten"]
-    H --> I["data/processed<br/>resultados .csv"]
-    H --> J["figuras<br/>gráficos y animación"]
-    D -. lo leerá .-> K["Power BI"]
-    I -. lo leerá .-> K
-```
+<img src="figuras/recorrido_datos.png" alt="Recorrido de los datos: Excel original y bóveda, cargador, Excel vigente, preparar datos, competencia, resultados y figuras, Power BI" width="520">
+
+🟦 **Azul:** carpetas con datos · 🟧 **Naranjo:** programas que hacen el trabajo · 🟩 **Verde:** dónde termina, en Power BI · Las flechas punteadas son lo que leerá Power BI.
 
 ## Qué hay en cada carpeta
 
