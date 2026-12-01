@@ -25,7 +25,7 @@ Detalle en [`notebooks/01_exploracion.ipynb`](notebooks/01_exploracion.ipynb).
 | | Etapa | Estado |
 |---|---|---|
 | 1 | Datos y análisis de la historia | ✅ |
-| 1b | Bóveda 2027 y cargador mensual | ⏳ |
+| 1b | Bóveda 2027 y cargador mensual | ✅ |
 | 2 | La competencia: Holt-Winters, SARIMA, LightGBM, ingenuo estacional y Chronos-2 | ⏳ |
 | 3 | Pronóstico de 3 a 12 meses con bandas al 80, 90 y 95 % | ⏳ |
 | 4 | Página Pronóstico en Power BI, con señales por categoría | ⏳ |
@@ -36,6 +36,8 @@ Detalle en [`notebooks/01_exploracion.ipynb`](notebooks/01_exploracion.ipynb).
 
 ```bash
 pip install -r requirements.txt
+python src/generar_boveda.py      # inventa nov-2026 a dic-2027 (una vez)
+python src/cargador.py --hasta 2027-03  # libera hasta ese mes
 python src/preparar_datos.py
 ```
 
