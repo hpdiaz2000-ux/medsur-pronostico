@@ -54,3 +54,26 @@
 - La banda del 80 % contuvo el valor real 32 de 36 veces (89 %): la incertidumbre que entrega es honesta, incluso algo conservadora.
 - Ojo: es una sola ventana de 6 meses. Falta el backtesting walk-forward con varios puntos de corte y sumar Holt-Winters, SARIMA y LightGBM antes de declarar un ganador.
 - La primera corrida tardó ≈ 10 minutos por la descarga del modelo; las siguientes, segundos.
+
+## 02-dic-2026 · Etapa 2: la competencia completa (walk-forward, corrida en el PC de Héctor)
+
+**Prueba:** 5 modelos, 6 puntos de corte (nov-2025 a may-2026), cada uno pronostica 6 meses hacia adelante sin verlos. Error (MAPE) del **total regional** según cuántos meses hacia adelante pronostica (h):
+
+| Meses adelante | Chronos-2 | Holt-Winters | Ingenuo estacional | LightGBM | SARIMA |
+|---|---|---|---|---|---|
+| 1 | **16,3 %** | 20,9 % | 19,7 % | 25,2 % | 23,0 % |
+| 2 | **14,0 %** | 15,5 % | 15,8 % | 23,1 % | 18,9 % |
+| 3 | 19,2 % | 15,8 % | 16,7 % | **13,7 %** | 16,9 % |
+| 4 | 21,0 % | 19,2 % | **17,5 %** | 23,9 % | 18,7 % |
+| 5 | 22,0 % | 20,6 % | 18,9 % | **13,4 %** | 17,4 % |
+| 6 | 23,7 % | 24,9 % | 21,6 % | **12,8 %** | 17,5 % |
+| Promedio simple | 19,4 % | 19,5 % | **18,4 %** | 18,7 % | 18,7 % |
+
+**Aprendimos**
+- En el total regional nadie le gana con claridad al ingenuo estacional: todos quedan entre 18 % y 19,5 % de error promedio. Con solo 35 meses de historia, repetir el año pasado es una vara difícil.
+- Chronos-2 es el mejor a 1 y 2 meses: la IA lee bien el ritmo reciente, pero se va desviando más lejos.
+- LightGBM es el más irregular: el peor a 1, 2 y 4 meses y el mejor a 3, 5 y 6. No es confiable solo.
+- El primer veredicto (Chronos 14,8 % contra 21,6 %) era una sola ventana: con varias ventanas la ventaja se achica. Por eso se hace walk-forward.
+- Idea para la etapa 3: probar un **promedio de modelos** (ensamble) y elegir el ganador **por categoría**, no uno solo para todo.
+
+**Pendiente:** la tabla por categoría (`competencia_resumen.csv`).
