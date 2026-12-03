@@ -34,6 +34,7 @@ Cada archivo hace **una sola cosa** y le pasa el resultado al siguiente, como un
 | `preparar_datos.py` | Suma lo facturado por mes, total y por categoría, sin el mes incompleto | Después del cargador |
 | `probar_chronos.py` | Primera prueba rápida: Chronos-2 contra el ingenuo estacional | Opcional |
 | `competencia.py` | La competencia completa: 5 modelos, varias ventanas, errores y animación | Después de preparar los datos |
+| `pronosticar.py` | El pronóstico oficial: promedio de Chronos-2 y el ingenuo, 12 meses, con bandas de 80/90/95 % | Cada mes, después de preparar los datos |
 
 ## Los archivos sueltos de la raíz
 
@@ -50,7 +51,8 @@ Cada archivo hace **una sola cosa** y le pasa el resultado al siguiente, como un
 ```
 python src/cargador.py           # 1. llega el mes nuevo
 python src/preparar_datos.py     # 2. se recalcula la venta mensual
-python src/competencia.py        # 3. los modelos vuelven a competir
+python src/competencia.py        # 3. los modelos vuelven a competir (opcional cada mes)
+python src/pronosticar.py        # 4. el pronóstico oficial a 12 meses
 ```
 Más adelante esto lo hará solo la automatización en la nube.
 
