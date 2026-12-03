@@ -31,10 +31,10 @@ Cada archivo hace **una sola cosa** y le pasa el resultado al siguiente, como un
 |---|---|---|
 | `generar_boveda.py` | Inventa las ventas de nov-2026 a dic-2027 a partir de transacciones reales de 2025, con ruido y dos sorpresas | Una sola vez (ya está hecho) |
 | `cargador.py` | Junta la base real con los meses de la bóveda que ya "llegaron". Con `--hasta 2027-06` viaja en el tiempo | Cada mes, o cuando quieras simular otra fecha |
-| `preparar_datos.py` | Suma lo facturado por mes, total y por categoría, sin el mes incompleto | Después del cargador |
+| `preparar_datos.py` | Suma lo facturado por mes: total, categorías, país, canal y cada país y canal, sin el mes incompleto | Después del cargador |
 | `probar_chronos.py` | Primera prueba rápida: Chronos-2 contra el ingenuo estacional | Opcional |
 | `competencia.py` | La competencia completa: 5 modelos, varias ventanas, errores y animación | Después de preparar los datos |
-| `pronosticar.py` | El pronóstico oficial: promedio de Chronos-2 y el ingenuo, 12 meses, con bandas de 80/90/95 % | Cada mes, después de preparar los datos |
+| `pronosticar.py` | El pronóstico oficial (promedio de Chronos-2 y el ingenuo, 12 meses, bandas 80/90/95 %) y la tabla "¿Quién llega a la meta?" por país y canal | Cada mes, después de preparar los datos |
 
 ## Los archivos sueltos de la raíz
 

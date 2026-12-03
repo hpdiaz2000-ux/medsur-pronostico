@@ -1,0 +1,526 @@
+mes,serie,venta_usd
+2024-01-01,Argentina,30788.38
+2024-02-01,Argentina,67886.93
+2024-03-01,Argentina,64754.63
+2024-04-01,Argentina,241787.55
+2024-05-01,Argentina,79020.21
+2024-06-01,Argentina,107812.5
+2024-07-01,Argentina,197759.51
+2024-08-01,Argentina,62031.47
+2024-09-01,Argentina,186136.09
+2024-10-01,Argentina,37086.5
+2024-11-01,Argentina,85490.0
+2024-12-01,Argentina,204823.73
+2025-01-01,Argentina,57162.09
+2025-02-01,Argentina,91047.9
+2025-03-01,Argentina,96581.53
+2025-04-01,Argentina,129853.57
+2025-05-01,Argentina,209989.04
+2025-06-01,Argentina,240779.21
+2025-07-01,Argentina,81343.82
+2025-08-01,Argentina,114431.03
+2025-09-01,Argentina,140139.27
+2025-10-01,Argentina,101319.18
+2025-11-01,Argentina,88531.22
+2025-12-01,Argentina,73703.4
+2026-01-01,Argentina,59026.17
+2026-02-01,Argentina,86667.05
+2026-03-01,Argentina,55244.18
+2026-04-01,Argentina,88865.94
+2026-05-01,Argentina,143568.05
+2026-06-01,Argentina,178819.5
+2026-07-01,Argentina,156469.56
+2026-08-01,Argentina,232491.07
+2026-09-01,Argentina,139550.4
+2026-10-01,Argentina,264229.56
+2026-11-01,Argentina,83537.25
+2024-01-01,Argentina | Compra pública,0.0
+2024-02-01,Argentina | Compra pública,19630.28
+2024-03-01,Argentina | Compra pública,0.0
+2024-04-01,Argentina | Compra pública,129059.44
+2024-05-01,Argentina | Compra pública,0.0
+2024-06-01,Argentina | Compra pública,8023.78
+2024-07-01,Argentina | Compra pública,96199.11
+2024-08-01,Argentina | Compra pública,0.0
+2024-09-01,Argentina | Compra pública,109200.98
+2024-10-01,Argentina | Compra pública,0.0
+2024-11-01,Argentina | Compra pública,52940.52
+2024-12-01,Argentina | Compra pública,139758.41
+2025-01-01,Argentina | Compra pública,3255.29
+2025-02-01,Argentina | Compra pública,41501.98
+2025-03-01,Argentina | Compra pública,503.85
+2025-04-01,Argentina | Compra pública,52763.97
+2025-05-01,Argentina | Compra pública,110316.17
+2025-06-01,Argentina | Compra pública,145758.07
+2025-07-01,Argentina | Compra pública,0.0
+2025-08-01,Argentina | Compra pública,35630.28
+2025-09-01,Argentina | Compra pública,45300.98
+2025-10-01,Argentina | Compra pública,47893.82
+2025-11-01,Argentina | Compra pública,30562.7
+2025-12-01,Argentina | Compra pública,17749.53
+2026-01-01,Argentina | Compra pública,0.0
+2026-02-01,Argentina | Compra pública,37317.04
+2026-03-01,Argentina | Compra pública,0.0
+2026-04-01,Argentina | Compra pública,0.0
+2026-05-01,Argentina | Compra pública,75811.17
+2026-06-01,Argentina | Compra pública,36664.83
+2026-07-01,Argentina | Compra pública,83772.88
+2026-08-01,Argentina | Compra pública,143859.97
+2026-09-01,Argentina | Compra pública,4734.75
+2026-10-01,Argentina | Compra pública,171594.77
+2026-11-01,Argentina | Compra pública,13591.93
+2024-01-01,Argentina | Directo,6500.99
+2024-02-01,Argentina | Directo,24617.86
+2024-03-01,Argentina | Directo,21211.66
+2024-04-01,Argentina | Directo,25345.75
+2024-05-01,Argentina | Directo,31658.7
+2024-06-01,Argentina | Directo,22604.0
+2024-07-01,Argentina | Directo,27486.33
+2024-08-01,Argentina | Directo,18786.94
+2024-09-01,Argentina | Directo,22991.76
+2024-10-01,Argentina | Directo,16663.18
+2024-11-01,Argentina | Directo,12956.79
+2024-12-01,Argentina | Directo,24870.65
+2025-01-01,Argentina | Directo,15954.04
+2025-02-01,Argentina | Directo,10996.6
+2025-03-01,Argentina | Directo,28528.75
+2025-04-01,Argentina | Directo,29202.51
+2025-05-01,Argentina | Directo,30849.6
+2025-06-01,Argentina | Directo,34428.42
+2025-07-01,Argentina | Directo,33066.52
+2025-08-01,Argentina | Directo,21170.95
+2025-09-01,Argentina | Directo,27724.12
+2025-10-01,Argentina | Directo,13939.82
+2025-11-01,Argentina | Directo,12766.18
+2025-12-01,Argentina | Directo,18443.66
+2026-01-01,Argentina | Directo,16680.38
+2026-02-01,Argentina | Directo,8252.36
+2026-03-01,Argentina | Directo,13681.79
+2026-04-01,Argentina | Directo,19334.31
+2026-05-01,Argentina | Directo,24446.21
+2026-06-01,Argentina | Directo,41066.9
+2026-07-01,Argentina | Directo,18517.85
+2026-08-01,Argentina | Directo,28423.4
+2026-09-01,Argentina | Directo,20197.57
+2026-10-01,Argentina | Directo,26702.55
+2026-11-01,Argentina | Directo,16487.5
+2024-01-01,Argentina | Distribuidor,24287.39
+2024-02-01,Argentina | Distribuidor,23638.79
+2024-03-01,Argentina | Distribuidor,43542.97
+2024-04-01,Argentina | Distribuidor,87382.36
+2024-05-01,Argentina | Distribuidor,47361.51
+2024-06-01,Argentina | Distribuidor,77184.72
+2024-07-01,Argentina | Distribuidor,74074.07
+2024-08-01,Argentina | Distribuidor,43244.53
+2024-09-01,Argentina | Distribuidor,53943.35
+2024-10-01,Argentina | Distribuidor,20423.32
+2024-11-01,Argentina | Distribuidor,19592.69
+2024-12-01,Argentina | Distribuidor,40194.67
+2025-01-01,Argentina | Distribuidor,37952.76
+2025-02-01,Argentina | Distribuidor,38549.32
+2025-03-01,Argentina | Distribuidor,67548.93
+2025-04-01,Argentina | Distribuidor,47887.09
+2025-05-01,Argentina | Distribuidor,68823.27
+2025-06-01,Argentina | Distribuidor,60592.72
+2025-07-01,Argentina | Distribuidor,48277.3
+2025-08-01,Argentina | Distribuidor,57629.8
+2025-09-01,Argentina | Distribuidor,67114.17
+2025-10-01,Argentina | Distribuidor,39485.54
+2025-11-01,Argentina | Distribuidor,45202.34
+2025-12-01,Argentina | Distribuidor,37510.21
+2026-01-01,Argentina | Distribuidor,42345.79
+2026-02-01,Argentina | Distribuidor,41097.65
+2026-03-01,Argentina | Distribuidor,41562.39
+2026-04-01,Argentina | Distribuidor,69531.63
+2026-05-01,Argentina | Distribuidor,43310.67
+2026-06-01,Argentina | Distribuidor,101087.77
+2026-07-01,Argentina | Distribuidor,54178.83
+2026-08-01,Argentina | Distribuidor,60207.7
+2026-09-01,Argentina | Distribuidor,114618.08
+2026-10-01,Argentina | Distribuidor,65932.24
+2026-11-01,Argentina | Distribuidor,53457.82
+2024-01-01,Chile,231115.66
+2024-02-01,Chile,290025.84
+2024-03-01,Chile,225033.19
+2024-04-01,Chile,485382.46
+2024-05-01,Chile,428946.43
+2024-06-01,Chile,286516.4
+2024-07-01,Chile,437085.79
+2024-08-01,Chile,394365.94
+2024-09-01,Chile,427613.46
+2024-10-01,Chile,302479.33
+2024-11-01,Chile,223748.66
+2024-12-01,Chile,341669.35
+2025-01-01,Chile,429047.25
+2025-02-01,Chile,216076.0
+2025-03-01,Chile,289291.98
+2025-04-01,Chile,526325.24
+2025-05-01,Chile,422477.42
+2025-06-01,Chile,516866.72
+2025-07-01,Chile,357708.05
+2025-08-01,Chile,425697.58
+2025-09-01,Chile,399064.38
+2025-10-01,Chile,383549.52
+2025-11-01,Chile,241795.25
+2025-12-01,Chile,332939.85
+2026-01-01,Chile,223775.99
+2026-02-01,Chile,287211.18
+2026-03-01,Chile,442442.82
+2026-04-01,Chile,547000.45
+2026-05-01,Chile,698473.3
+2026-06-01,Chile,467434.26
+2026-07-01,Chile,489395.09
+2026-08-01,Chile,583641.85
+2026-09-01,Chile,510135.61
+2026-10-01,Chile,603476.99
+2026-11-01,Chile,448192.88
+2024-01-01,Chile | Compra pública,0.0
+2024-02-01,Chile | Compra pública,68119.67
+2024-03-01,Chile | Compra pública,51659.92
+2024-04-01,Chile | Compra pública,148796.97
+2024-05-01,Chile | Compra pública,52792.43
+2024-06-01,Chile | Compra pública,0.0
+2024-07-01,Chile | Compra pública,0.0
+2024-08-01,Chile | Compra pública,0.0
+2024-09-01,Chile | Compra pública,168463.65
+2024-10-01,Chile | Compra pública,0.0
+2024-11-01,Chile | Compra pública,17295.01
+2024-12-01,Chile | Compra pública,62526.64
+2025-01-01,Chile | Compra pública,206969.44
+2025-02-01,Chile | Compra pública,41660.86
+2025-03-01,Chile | Compra pública,3683.86
+2025-04-01,Chile | Compra pública,102579.97
+2025-05-01,Chile | Compra pública,125124.83
+2025-06-01,Chile | Compra pública,82805.93
+2025-07-01,Chile | Compra pública,86249.26
+2025-08-01,Chile | Compra pública,121274.52
+2025-09-01,Chile | Compra pública,0.0
+2025-10-01,Chile | Compra pública,131292.95
+2025-11-01,Chile | Compra pública,0.0
+2025-12-01,Chile | Compra pública,38994.38
+2026-01-01,Chile | Compra pública,0.0
+2026-02-01,Chile | Compra pública,0.0
+2026-03-01,Chile | Compra pública,120379.96
+2026-04-01,Chile | Compra pública,111690.64
+2026-05-01,Chile | Compra pública,192254.37
+2026-06-01,Chile | Compra pública,0.0
+2026-07-01,Chile | Compra pública,0.0
+2026-08-01,Chile | Compra pública,114851.28
+2026-09-01,Chile | Compra pública,122279.4
+2026-10-01,Chile | Compra pública,269426.07
+2026-11-01,Chile | Compra pública,191859.56
+2024-01-01,Chile | Directo,32611.68
+2024-02-01,Chile | Directo,81471.87
+2024-03-01,Chile | Directo,42206.67
+2024-04-01,Chile | Directo,59794.54
+2024-05-01,Chile | Directo,89993.26
+2024-06-01,Chile | Directo,90270.45
+2024-07-01,Chile | Directo,90460.96
+2024-08-01,Chile | Directo,66113.8
+2024-09-01,Chile | Directo,109412.22
+2024-10-01,Chile | Directo,63119.99
+2024-11-01,Chile | Directo,45303.32
+2024-12-01,Chile | Directo,59691.18
+2025-01-01,Chile | Directo,62294.23
+2025-02-01,Chile | Directo,80023.32
+2025-03-01,Chile | Directo,61465.35
+2025-04-01,Chile | Directo,114001.52
+2025-05-01,Chile | Directo,58341.57
+2025-06-01,Chile | Directo,119318.52
+2025-07-01,Chile | Directo,93590.06
+2025-08-01,Chile | Directo,80688.07
+2025-09-01,Chile | Directo,84694.25
+2025-10-01,Chile | Directo,87432.34
+2025-11-01,Chile | Directo,72386.56
+2025-12-01,Chile | Directo,74657.41
+2026-01-01,Chile | Directo,49123.14
+2026-02-01,Chile | Directo,72804.2
+2026-03-01,Chile | Directo,107345.71
+2026-04-01,Chile | Directo,95644.63
+2026-05-01,Chile | Directo,109782.29
+2026-06-01,Chile | Directo,128257.93
+2026-07-01,Chile | Directo,118769.45
+2026-08-01,Chile | Directo,90099.55
+2026-09-01,Chile | Directo,96816.79
+2026-10-01,Chile | Directo,83932.19
+2026-11-01,Chile | Directo,55183.13
+2024-01-01,Chile | Distribuidor,198503.98
+2024-02-01,Chile | Distribuidor,140434.3
+2024-03-01,Chile | Distribuidor,131166.6
+2024-04-01,Chile | Distribuidor,276790.95
+2024-05-01,Chile | Distribuidor,286160.74
+2024-06-01,Chile | Distribuidor,196245.95
+2024-07-01,Chile | Distribuidor,346624.83
+2024-08-01,Chile | Distribuidor,328252.14
+2024-09-01,Chile | Distribuidor,149737.59
+2024-10-01,Chile | Distribuidor,239359.34
+2024-11-01,Chile | Distribuidor,161150.33
+2024-12-01,Chile | Distribuidor,219451.53
+2025-01-01,Chile | Distribuidor,159783.58
+2025-02-01,Chile | Distribuidor,94391.82
+2025-03-01,Chile | Distribuidor,224142.77
+2025-04-01,Chile | Distribuidor,309743.75
+2025-05-01,Chile | Distribuidor,239011.02
+2025-06-01,Chile | Distribuidor,314742.27
+2025-07-01,Chile | Distribuidor,177868.73
+2025-08-01,Chile | Distribuidor,223734.99
+2025-09-01,Chile | Distribuidor,314370.13
+2025-10-01,Chile | Distribuidor,164824.23
+2025-11-01,Chile | Distribuidor,169408.69
+2025-12-01,Chile | Distribuidor,219288.06
+2026-01-01,Chile | Distribuidor,174652.85
+2026-02-01,Chile | Distribuidor,214406.98
+2026-03-01,Chile | Distribuidor,214717.15
+2026-04-01,Chile | Distribuidor,339665.18
+2026-05-01,Chile | Distribuidor,396436.64
+2026-06-01,Chile | Distribuidor,339176.33
+2026-07-01,Chile | Distribuidor,370625.64
+2026-08-01,Chile | Distribuidor,378691.02
+2026-09-01,Chile | Distribuidor,291039.42
+2026-10-01,Chile | Distribuidor,250118.73
+2026-11-01,Chile | Distribuidor,201150.19
+2024-01-01,Compra pública,0.0
+2024-02-01,Compra pública,87749.95
+2024-03-01,Compra pública,51659.92
+2024-04-01,Compra pública,348664.88
+2024-05-01,Compra pública,99218.81
+2024-06-01,Compra pública,8023.78
+2024-07-01,Compra pública,100338.69
+2024-08-01,Compra pública,9416.07
+2024-09-01,Compra pública,319516.69
+2024-10-01,Compra pública,95846.8
+2024-11-01,Compra pública,70235.53
+2024-12-01,Compra pública,250863.8
+2025-01-01,Compra pública,302987.97
+2025-02-01,Compra pública,189882.73
+2025-03-01,Compra pública,39121.79
+2025-04-01,Compra pública,252701.93
+2025-05-01,Compra pública,316851.77
+2025-06-01,Compra pública,287837.1
+2025-07-01,Compra pública,95719.73
+2025-08-01,Compra pública,427101.06
+2025-09-01,Compra pública,270943.35
+2025-10-01,Compra pública,223256.02
+2025-11-01,Compra pública,135439.2
+2025-12-01,Compra pública,93961.85
+2026-01-01,Compra pública,60743.5
+2026-02-01,Compra pública,115824.75
+2026-03-01,Compra pública,120379.96
+2026-04-01,Compra pública,139657.36
+2026-05-01,Compra pública,268065.54
+2026-06-01,Compra pública,70916.27
+2026-07-01,Compra pública,267927.65
+2026-08-01,Compra pública,294363.07
+2026-09-01,Compra pública,127014.15
+2026-10-01,Compra pública,517249.54
+2026-11-01,Compra pública,205451.49
+2024-01-01,Directo,56443.61
+2024-02-01,Directo,156057.34
+2024-03-01,Directo,86102.55
+2024-04-01,Directo,130547.16
+2024-05-01,Directo,153905.48
+2024-06-01,Directo,155144.75
+2024-07-01,Directo,167476.88
+2024-08-01,Directo,119069.75
+2024-09-01,Directo,162677.53
+2024-10-01,Directo,103579.82
+2024-11-01,Directo,88420.91
+2024-12-01,Directo,112229.88
+2025-01-01,Directo,112405.56
+2025-02-01,Directo,120205.5
+2025-03-01,Directo,112502.29
+2025-04-01,Directo,170516.16
+2025-05-01,Directo,153701.52
+2025-06-01,Directo,195376.14
+2025-07-01,Directo,164686.91
+2025-08-01,Directo,122512.14
+2025-09-01,Directo,159160.01
+2025-10-01,Directo,152884.25
+2025-11-01,Directo,112186.01
+2025-12-01,Directo,111426.26
+2026-01-01,Directo,91662.59
+2026-02-01,Directo,103217.39
+2026-03-01,Directo,157811.47
+2026-04-01,Directo,158378.97
+2026-05-01,Directo,174236.58
+2026-06-01,Directo,194507.05
+2026-07-01,Directo,184447.29
+2026-08-01,Directo,175076.45
+2026-09-01,Directo,155579.69
+2026-10-01,Directo,148355.35
+2026-11-01,Directo,98026.97
+2024-01-01,Distribuidor,280045.99
+2024-02-01,Distribuidor,249502.8
+2024-03-01,Distribuidor,273348.62
+2024-04-01,Distribuidor,483852.34
+2024-05-01,Distribuidor,508574.77
+2024-06-01,Distribuidor,471360.29
+2024-07-01,Distribuidor,596636.32
+2024-08-01,Distribuidor,516342.52
+2024-09-01,Distribuidor,351268.06
+2024-10-01,Distribuidor,338501.15
+2024-11-01,Distribuidor,235263.06
+2024-12-01,Distribuidor,332308.2
+2025-01-01,Distribuidor,324664.85
+2025-02-01,Distribuidor,213684.95
+2025-03-01,Distribuidor,444779.67
+2025-04-01,Distribuidor,516688.57
+2025-05-01,Distribuidor,521677.28
+2025-06-01,Distribuidor,558777.65
+2025-07-01,Distribuidor,452514.35
+2025-08-01,Distribuidor,459851.84
+2025-09-01,Distribuidor,542592.99
+2025-10-01,Distribuidor,276488.76
+2025-11-01,Distribuidor,376142.88
+2025-12-01,Distribuidor,330709.28
+2026-01-01,Distribuidor,314310.85
+2026-02-01,Distribuidor,351326.95
+2026-03-01,Distribuidor,386861.61
+2026-04-01,Distribuidor,578355.9
+2026-05-01,Distribuidor,525022.87
+2026-06-01,Distribuidor,585085.93
+2026-07-01,Distribuidor,653955.26
+2026-08-01,Distribuidor,623896.86
+2026-09-01,Distribuidor,580660.95
+2026-10-01,Distribuidor,419728.22
+2026-11-01,Distribuidor,401874.3
+2024-01-01,Perú,74585.56
+2024-02-01,Perú,135397.32
+2024-03-01,Perú,121323.27
+2024-04-01,Perú,235894.37
+2024-05-01,Perú,253732.42
+2024-06-01,Perú,240199.92
+2024-07-01,Perú,229606.59
+2024-08-01,Perú,188430.93
+2024-09-01,Perú,219712.73
+2024-10-01,Perú,198361.94
+2024-11-01,Perú,84680.84
+2024-12-01,Perú,148908.8
+2025-01-01,Perú,253849.04
+2025-02-01,Perú,216649.28
+2025-03-01,Perú,210530.24
+2025-04-01,Perú,283727.85
+2025-05-01,Perú,359764.11
+2025-06-01,Perú,284344.96
+2025-07-01,Perú,273869.12
+2025-08-01,Perú,469336.43
+2025-09-01,Perú,433492.7
+2025-10-01,Perú,167760.33
+2025-11-01,Perú,293441.62
+2025-12-01,Perú,129454.14
+2026-01-01,Perú,183914.78
+2026-02-01,Perú,196490.86
+2026-03-01,Perú,167366.04
+2026-04-01,Perú,240525.84
+2026-05-01,Perú,125283.64
+2026-06-01,Perú,204255.49
+2026-07-01,Perú,460465.55
+2026-08-01,Perú,277203.46
+2026-09-01,Perú,213568.78
+2026-10-01,Perú,217626.56
+2026-11-01,Perú,173622.63
+2024-01-01,Perú | Compra pública,0.0
+2024-02-01,Perú | Compra pública,0.0
+2024-03-01,Perú | Compra pública,0.0
+2024-04-01,Perú | Compra pública,70808.47
+2024-05-01,Perú | Compra pública,46426.38
+2024-06-01,Perú | Compra pública,0.0
+2024-07-01,Perú | Compra pública,4139.58
+2024-08-01,Perú | Compra pública,9416.07
+2024-09-01,Perú | Compra pública,41852.06
+2024-10-01,Perú | Compra pública,95846.8
+2024-11-01,Perú | Compra pública,0.0
+2024-12-01,Perú | Compra pública,48578.75
+2025-01-01,Perú | Compra pública,92763.24
+2025-02-01,Perú | Compra pública,106719.89
+2025-03-01,Perú | Compra pública,34934.08
+2025-04-01,Perú | Compra pública,97357.99
+2025-05-01,Perú | Compra pública,81410.77
+2025-06-01,Perú | Compra pública,59273.1
+2025-07-01,Perú | Compra pública,9470.47
+2025-08-01,Perú | Compra pública,270196.26
+2025-09-01,Perú | Compra pública,225642.37
+2025-10-01,Perú | Compra pública,44069.25
+2025-11-01,Perú | Compra pública,104876.5
+2025-12-01,Perú | Compra pública,37217.94
+2026-01-01,Perú | Compra pública,60743.5
+2026-02-01,Perú | Compra pública,78507.71
+2026-03-01,Perú | Compra pública,0.0
+2026-04-01,Perú | Compra pública,27966.72
+2026-05-01,Perú | Compra pública,0.0
+2026-06-01,Perú | Compra pública,34251.44
+2026-07-01,Perú | Compra pública,184154.77
+2026-08-01,Perú | Compra pública,35651.82
+2026-09-01,Perú | Compra pública,0.0
+2026-10-01,Perú | Compra pública,76228.7
+2026-11-01,Perú | Compra pública,0.0
+2024-01-01,Perú | Directo,17330.94
+2024-02-01,Perú | Directo,49967.61
+2024-03-01,Perú | Directo,22684.22
+2024-04-01,Perú | Directo,45406.87
+2024-05-01,Perú | Directo,32253.52
+2024-06-01,Perú | Directo,42270.3
+2024-07-01,Perú | Directo,49529.59
+2024-08-01,Perú | Directo,34169.01
+2024-09-01,Perú | Directo,30273.55
+2024-10-01,Perú | Directo,23796.65
+2024-11-01,Perú | Directo,30160.8
+2024-12-01,Perú | Directo,27668.05
+2025-01-01,Perú | Directo,34157.29
+2025-02-01,Perú | Directo,29185.58
+2025-03-01,Perú | Directo,22508.19
+2025-04-01,Perú | Directo,27312.13
+2025-05-01,Perú | Directo,64510.35
+2025-06-01,Perú | Directo,41629.2
+2025-07-01,Perú | Directo,38030.33
+2025-08-01,Perú | Directo,20653.12
+2025-09-01,Perú | Directo,46741.64
+2025-10-01,Perú | Directo,51512.09
+2025-11-01,Perú | Directo,27033.27
+2025-12-01,Perú | Directo,18325.19
+2026-01-01,Perú | Directo,25859.07
+2026-02-01,Perú | Directo,22160.83
+2026-03-01,Perú | Directo,36783.97
+2026-04-01,Perú | Directo,43400.03
+2026-05-01,Perú | Directo,40008.08
+2026-06-01,Perú | Directo,25182.22
+2026-07-01,Perú | Directo,47159.99
+2026-08-01,Perú | Directo,56553.5
+2026-09-01,Perú | Directo,38565.33
+2026-10-01,Perú | Directo,37720.61
+2026-11-01,Perú | Directo,26356.34
+2024-01-01,Perú | Distribuidor,57254.62
+2024-02-01,Perú | Distribuidor,85429.71
+2024-03-01,Perú | Distribuidor,98639.05
+2024-04-01,Perú | Distribuidor,119679.03
+2024-05-01,Perú | Distribuidor,175052.52
+2024-06-01,Perú | Distribuidor,197929.62
+2024-07-01,Perú | Distribuidor,175937.42
+2024-08-01,Perú | Distribuidor,144845.85
+2024-09-01,Perú | Distribuidor,147587.12
+2024-10-01,Perú | Distribuidor,78718.49
+2024-11-01,Perú | Distribuidor,54520.04
+2024-12-01,Perú | Distribuidor,72662.0
+2025-01-01,Perú | Distribuidor,126928.51
+2025-02-01,Perú | Distribuidor,80743.81
+2025-03-01,Perú | Distribuidor,153087.97
+2025-04-01,Perú | Distribuidor,159057.73
+2025-05-01,Perú | Distribuidor,213842.99
+2025-06-01,Perú | Distribuidor,183442.66
+2025-07-01,Perú | Distribuidor,226368.32
+2025-08-01,Perú | Distribuidor,178487.05
+2025-09-01,Perú | Distribuidor,161108.69
+2025-10-01,Perú | Distribuidor,72178.99
+2025-11-01,Perú | Distribuidor,161531.85
+2025-12-01,Perú | Distribuidor,73911.01
+2026-01-01,Perú | Distribuidor,97312.21
+2026-02-01,Perú | Distribuidor,95822.32
+2026-03-01,Perú | Distribuidor,130582.07
+2026-04-01,Perú | Distribuidor,169159.09
+2026-05-01,Perú | Distribuidor,85275.56
+2026-06-01,Perú | Distribuidor,144821.83
+2026-07-01,Perú | Distribuidor,229150.79
+2026-08-01,Perú | Distribuidor,184998.14
+2026-09-01,Perú | Distribuidor,175003.45
+2026-10-01,Perú | Distribuidor,103677.25
+2026-11-01,Perú | Distribuidor,147266.29

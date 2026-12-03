@@ -6,6 +6,8 @@ QUÉ HACE, EN PALABRAS SIMPLES
     3. Suma lo facturado por mes: el total de la región y cada una de las 5 categorías.
     4. Deja fuera el mes que todavía no termina (si no, parecería una caída falsa).
     5. Guarda el resultado en data/processed/ventas_mensuales.csv.
+    6. Hace lo mismo por país, por canal y por cada país y canal (donde están las metas)
+       y lo guarda en data/processed/ventas_pais_canal.csv.
 
 CÓMO SE USA
     python src/preparar_datos.py
@@ -25,6 +27,7 @@ VIGENTE = RAIZ / "data" / "vigente" / "MedSur_Regional.xlsx"           # lo arma
 ORIGINAL = RAIZ / "data" / "raw" / "MedSur_Regional_2024_2026.xlsx"     # la base que nunca se toca
 EXCEL = VIGENTE if VIGENTE.exists() else ORIGINAL                       # usa el vigente si existe
 SALIDA = RAIZ / "data" / "processed" / "ventas_mensuales.csv"
+SALIDA_PC = RAIZ / "data" / "processed" / "ventas_pais_canal.csv"
 
 
 def ultimo_mes_cerrado(fecha_corte: pd.Timestamp) -> pd.Period:
@@ -69,6 +72,33 @@ def preparar(excel: Path = EXCEL) -> pd.DataFrame:
     return largo.sort_values(["serie", "mes"]).reset_index(drop=True)
 
 
+def preparar_pais_canal(excel: Path = EXCEL) -> pd.DataFrame:
+    """Venta mensual por país, por canal y por cada combinación país y canal.
+
+    Son los mismos cortes en que están las metas, así el pronóstico se puede comparar con ellas.
+    Nombres de las series: "Chile", "Directo", "Chile | Directo".
+    """
+    pedidos = pd.read_excel(excel, "Pedidos")
+    facturado = pedidos.dropna(subset=["Fecha factura"]).copy()
+    facturado["mes"] = pd.to_datetime(facturado["Fecha factura"]).dt.to_period("M")
+    info = pd.read_excel(excel, "Info").set_index("Campo")["Valor"]
+    corte = pd.to_datetime(str(info["Fecha de corte"])[:10], dayfirst=True)
+    facturado = facturado[facturado["mes"] <= ultimo_mes_cerrado(corte)]
+    facturado["País | Canal"] = facturado["País"] + " | " + facturado["Canal"]
+
+    partes = []
+    for columna in ["País", "Canal", "País | Canal"]:          # tres cortes, como tres tablas dinámicas
+        t = facturado.pivot_table(index="mes", columns=columna,
+                                  values="Monto facturado (USD)", aggfunc="sum").fillna(0)
+        partes.append(t)
+    ancho = pd.concat(partes, axis=1)
+    largo = (ancho.reset_index(names="mes")
+                  .melt(id_vars="mes", var_name="serie", value_name="venta_usd"))
+    largo["mes"] = largo["mes"].dt.to_timestamp()
+    largo["venta_usd"] = largo["venta_usd"].round(2)
+    return largo.sort_values(["serie", "mes"]).reset_index(drop=True)
+
+
 # --- Esto corre solo cuando ejecutas "python src/preparar_datos.py" ----------------------
 # (si otro script importa este archivo, no se ejecuta: solo toma prestada la función preparar)
 if __name__ == "__main__":
@@ -78,3 +108,6 @@ if __name__ == "__main__":
     meses = df["mes"].nunique()
     print(f"{len(df)} filas · {df['serie'].nunique()} series · {meses} meses "
           f"({df['mes'].min():%b %Y} a {df['mes'].max():%b %Y}) → {SALIDA.relative_to(RAIZ)}")
+    pc = preparar_pais_canal()
+    pc.to_csv(SALIDA_PC, index=False)
+    print(f"{len(pc)} filas · {pc['serie'].nunique()} series por país y canal → {SALIDA_PC.relative_to(RAIZ)}")
