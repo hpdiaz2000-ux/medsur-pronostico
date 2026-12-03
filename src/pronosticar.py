@@ -140,7 +140,7 @@ def senales(tabla: pd.DataFrame) -> pd.DataFrame:
             texto = ("probable" if de_10 >= 6 else "posible" if de_10 >= 3 else "difícil")
             veces = "menos de 1 de cada 10 veces" if de_10 == 0 else f"{de_10} de cada 10 veces"
             for nivel, z in Z.items():
-                bajo, alto = pron - z * sigma, pron + z * sigma
+                bajo, alto = max(0.0, pron - z * sigma), pron + z * sigma    # no se puede vender menos que cero
                 senal = "Sobre meta" if pron >= meta else ("Vigilar" if alto >= meta else "En riesgo")
                 filas.append({"serie": serie, **dimensiones(serie), "horizonte": h, "confianza": nivel,
                               "desde": tramo["mes"].min(), "hasta": tramo["mes"].max(),
@@ -241,7 +241,7 @@ if __name__ == "__main__":
     tabla.to_csv(SALIDA, index=False)
     sen = senales(tabla)
     sen.to_csv(SAL_SEN, index=False)
-    with pd.ExcelWriter(SAL_PBI) as w:                       # el que conecta Power BI
+    with pd.ExcelWriter(SAL_PBI, datetime_format="yyyy-mm-dd") as w:   # el que conecta Power BI (fechas como fecha)
         tabla.to_excel(w, sheet_name="Pronostico", index=False)
         sen.to_excel(w, sheet_name="Senales", index=False)
     graficar(tabla, ventas)
