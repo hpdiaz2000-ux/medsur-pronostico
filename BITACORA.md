@@ -77,3 +77,24 @@
 - Idea para la etapa 3: probar un **promedio de modelos** (ensamble) y elegir el ganador **por categoría**, no uno solo para todo.
 
 **Pendiente:** la tabla por categoría (`competencia_resumen.csv`).
+
+## 03-dic-2026 · Etapa 2: ganador por categoría
+
+Error promedio (MAPE) de 1 a 6 meses, walk-forward con 6 puntos de corte:
+
+| Categoría | Chronos-2 | Holt-Winters | Ingenuo | LightGBM | SARIMA | Gana |
+|---|---|---|---|---|---|---|
+| Curación | 26,2 | 25,9 | **23,1** | 27,9 | 26,8 | Ingenuo |
+| Diagnóstico | **17,5** | 21,4 | 20,4 | 18,9 | 19,7 | Chronos-2 |
+| Infusión | **20,2** | 23,0 | 22,6 | 22,3 | 23,6 | Chronos-2 |
+| Inyección | **15,7** | 28,4 | 26,3 | 25,7 | 36,5 | Chronos-2 |
+| Protección | 25,9 | 29,6 | **23,4** | 27,8 | 25,6 | Ingenuo |
+| Total regional | 19,4 | 19,5 | **18,4** | 18,7 | 18,7 | Ingenuo |
+
+**Aprendimos**
+- Chronos-2 gana en 3 de 5 categorías y, mirando de 1 a 3 meses, gana en 5 de 6 series.
+- Inyección es la categoría que cayó en 2026: los clásicos que "copian el año pasado" fallan (26–36 %) y Chronos-2, que lee el ritmo reciente, queda en 15,7 %. La IA brilla cuando el negocio cambia.
+- Curación y Protección tienen una temporada estable: repetir el año pasado (ingenuo) es lo mejor.
+- De 4 a 6 meses no hay un ganador único (ingenuo, SARIMA, LightGBM o Chronos según la serie).
+
+**Decisión para la etapa 3:** probar un ensamble (promedio de los mejores modelos) contra el ganador por categoría, usando `competencia_pronosticos.csv`.
