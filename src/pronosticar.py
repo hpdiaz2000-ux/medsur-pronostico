@@ -35,6 +35,8 @@ CÓMO SE DECIDE LA SEÑAL (para un horizonte y una confianza)
 QUÉ ENTREGA
     data/processed/pronostico_oficial.csv   una fila por serie y mes (formato largo, para Power BI)
     data/processed/senales_meta.csv         una fila por serie, horizonte y confianza: la tabla de señales
+    data/processed/pronostico_powerbi.xlsx  las dos tablas en un Excel (hojas Pronostico y Senales):
+                                            es el que lee Power BI, sin problemas de coma o punto decimal
     figuras/pronostico_total.png            historia + pronóstico + bandas del total regional
 """
 import argparse
@@ -50,6 +52,7 @@ VIGENTE = RAIZ / "data" / "vigente" / "MedSur_Regional.xlsx"
 EXCEL = VIGENTE if VIGENTE.exists() else RAIZ / "data" / "raw" / "MedSur_Regional_2024_2026.xlsx"
 SALIDA = RAIZ / "data" / "processed" / "pronostico_oficial.csv"
 SAL_SEN = RAIZ / "data" / "processed" / "senales_meta.csv"
+SAL_PBI = RAIZ / "data" / "processed" / "pronostico_powerbi.xlsx"   # las dos tablas, listas para Power BI
 FIG = RAIZ / "figuras" / "pronostico_total.png"
 
 # Cuantiles que se le piden a Chronos-2: 0.5 es el centro; los otros arman las bandas
@@ -238,6 +241,9 @@ if __name__ == "__main__":
     tabla.to_csv(SALIDA, index=False)
     sen = senales(tabla)
     sen.to_csv(SAL_SEN, index=False)
+    with pd.ExcelWriter(SAL_PBI) as w:                       # el que conecta Power BI
+        tabla.to_excel(w, sheet_name="Pronostico", index=False)
+        sen.to_excel(w, sheet_name="Senales", index=False)
     graficar(tabla, ventas)
 
     # Resumen en pantalla: el total regional mes a mes, con su banda de 80 %
@@ -257,4 +263,5 @@ if __name__ == "__main__":
                            "prob_texto": "Probabilidad", "senal": "Señal"}).to_string(index=False))
     print(f"\nTabla para Power BI: {SALIDA.relative_to(RAIZ)}")
     print(f"Señales para Power BI: {SAL_SEN.relative_to(RAIZ)}")
+    print(f"Excel para conectar en Power BI: {SAL_PBI.relative_to(RAIZ)}")
     print(f"Gráfico: {FIG.relative_to(RAIZ)}")
