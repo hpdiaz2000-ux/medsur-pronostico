@@ -98,3 +98,24 @@ Error promedio (MAPE) de 1 a 6 meses, walk-forward con 6 puntos de corte:
 - De 4 a 6 meses no hay un ganador único (ingenuo, SARIMA, LightGBM o Chronos según la serie).
 
 **Decisión para la etapa 3:** probar un ensamble (promedio de los mejores modelos) contra el ganador por categoría, usando `competencia_pronosticos.csv`.
+
+## 03-dic-2026 · Etapa 2 cerrada: el equipo le gana a cualquier modelo solo
+
+Con `competencia_pronosticos.csv` se probaron "equipos" de modelos: promediar sus pronósticos mes a mes. Error promedio en las 6 series:
+
+| Opción | Error promedio |
+|---|---|
+| **Chronos-2 + Ingenuo (promedio de los dos)** | **17,0 %** |
+| Chronos-2 + Ingenuo + SARIMA | 18,0 % |
+| Promedio de los 5 | 18,8 % |
+| Ganador por categoría (elegido sin ver la ventana que se evalúa) | 20,0 % |
+| Chronos-2 solo (mejor modelo individual) | 20,2 % |
+| Ingenuo estacional solo | 22,4 % |
+
+**Aprendimos**
+- La pareja IA + clásico baja el error de 20,2 % a 17,0 %: se equivocan en direcciones distintas y al promediarlos los errores se compensan.
+- Es la mejor o casi la mejor en todas las series; en Infusión baja a 13,3 % y en Diagnóstico a 14,6 %.
+- Elegir "el ganador de cada categoría" no ayuda (20,0 %): lo que ganó en el pasado no siempre gana en la ventana siguiente.
+- La banda de 80 % de Chronos-2 contuvo al valor real el 89,9 % de las veces: es algo prudente (más ancha de lo necesario), lo que es preferible a quedarse corta.
+
+**Decisión:** el pronóstico oficial será el promedio de Chronos-2 y el ingenuo estacional. La historia cambia de "Clásicos contra IA" a "Clásicos **con** IA".
