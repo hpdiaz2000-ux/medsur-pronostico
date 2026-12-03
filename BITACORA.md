@@ -138,3 +138,21 @@ Con `competencia_pronosticos.csv` se probaron "equipos" de modelos: promediar su
 - Las bandas mensuales son anchas (±37 % a ±52 % en la de 80 %). Se revisó contra la competencia: el error real del equipo en un mes suelto fue menor a 31–48 % en 8 de cada 10 casos. Las bandas son honestas: la venta de un mes es volátil.
 - Para la meta conviene mirar el acumulado del año, no el mes: los errores de cada mes se compensan y la incertidumbre del total anual es mucho menor.
 - La bóveda tiene el 2027 "real": con el cargador (`--hasta`) se podrá ver mes a mes si el pronóstico acertó.
+
+## 03-dic-2026 · Etapa 4 (datos): ¿quién llega a la meta? (Chronos-2 real, PC de Héctor)
+
+Decisión de Héctor: la señal va por **región, país y canal** (donde están las metas; los premios se pagan por cumplir el 100 %). Las categorías quedan como información, sin señal. Formato elegido: barra con rango contra la meta + "cuánto falta por mes"; la probabilidad va en palabras al pasar el mouse.
+
+Próximos 12 meses (dic-2026 a nov-2027), confianza 80 %:
+
+| | Cumplimiento | Falta por mes (miles USD) | Probabilidad de llegar al 100 % | Señal |
+|---|---|---|---|---|
+| Total regional | 93 % | 61 | 2 de cada 10 | Vigilar |
+| Chile | 104 % | sobran 18 | 7 de cada 10 | Sobre meta |
+| Argentina | 95 % | 7 | 4 de cada 10 | Vigilar |
+| Perú | 71 % | 93 | menos de 1 de cada 10 | En riesgo |
+| Distribuidor | 102 % | sobran 7 | 6 de cada 10 | Sobre meta |
+| Directo | 91 % | 15 | menos de 1 de cada 10 | En riesgo |
+| Compra pública | 76 % | 67 | 1 de cada 10 | En riesgo |
+
+**La historia:** la región no llega por Perú (71 %; en los últimos 12 meses cumplió 71 % y su Compra pública solo 42 %). Chile y el canal Distribuidor sostienen el resultado.
