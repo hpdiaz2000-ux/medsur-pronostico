@@ -119,3 +119,22 @@ Con `competencia_pronosticos.csv` se probaron "equipos" de modelos: promediar su
 - La banda de 80 % de Chronos-2 contuvo al valor real el 89,9 % de las veces: es algo prudente (más ancha de lo necesario), lo que es preferible a quedarse corta.
 
 **Decisión:** el pronóstico oficial será el promedio de Chronos-2 y el ingenuo estacional. La historia cambia de "Clásicos contra IA" a "Clásicos **con** IA".
+
+## 03-dic-2026 · Etapa 3: primer pronóstico oficial (corrido en el PC de Héctor)
+
+`python src/pronosticar.py` con Chronos-2 real. Horizonte: dic-2026 a nov-2027.
+
+| Serie | Últimos 12 meses reales (MM USD) | Pronóstico 12 meses (MM USD) | Variación |
+|---|---|---|---|
+| Curación | 0,91 | 0,93 | +2,4 % |
+| Diagnóstico | 0,76 | 0,80 | +4,9 % |
+| Infusión | 3,79 | 4,06 | +7,2 % |
+| Inyección | 0,57 | 0,64 | +11,5 % |
+| Protección | 3,75 | 3,73 | −0,5 % |
+| **Total regional** | **9,79** | **10,25** | **+4,8 %** |
+
+**Aprendimos**
+- Las metas 2027 suben 6 %: el total (+4,8 %) y varias categorías quedan justas o bajo la meta. Eso alimentará la señal en la etapa 4.
+- Las bandas mensuales son anchas (±37 % a ±52 % en la de 80 %). Se revisó contra la competencia: el error real del equipo en un mes suelto fue menor a 31–48 % en 8 de cada 10 casos. Las bandas son honestas: la venta de un mes es volátil.
+- Para la meta conviene mirar el acumulado del año, no el mes: los errores de cada mes se compensan y la incertidumbre del total anual es mucho menor.
+- La bóveda tiene el 2027 "real": con el cargador (`--hasta`) se podrá ver mes a mes si el pronóstico acertó.
