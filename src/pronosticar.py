@@ -33,7 +33,8 @@ CÓMO SE DECIDE LA SEÑAL (para un horizonte y una confianza)
     de 6 meses acumulados fue parecido a lo que da este supuesto.
 
 QUÉ ENTREGA
-    data/processed/pronostico_oficial.csv   una fila por serie y mes (formato largo, para Power BI)
+    data/processed/pronostico_oficial.csv   una fila por serie y mes: los últimos 24 meses reales y los
+                                            meses pronosticados, con su meta (formato largo, para Power BI)
     data/processed/senales_meta.csv         una fila por serie, horizonte y confianza: la tabla de señales
     data/processed/pronostico_powerbi.xlsx  las dos tablas en un Excel (hojas Pronostico y Senales):
                                             es el que lee Power BI, sin problemas de coma o punto decimal
@@ -128,7 +129,7 @@ def prob_llegar(pron: float, meta: float, sigma: float) -> float:
 def senales(tabla: pd.DataFrame) -> pd.DataFrame:
     """La tabla "¿Quién llega a la meta?": una fila por serie, horizonte y nivel de confianza."""
     filas = []
-    con_meta = tabla[tabla["meta"].notna()]
+    con_meta = tabla[tabla["meta"].notna() & (tabla["tipo"] == "Pronóstico")]
     for serie, g in con_meta.groupby("serie"):
         g = g.sort_values("mes")
         for h in [x for x in HORIZONTES if x <= len(g)]:
@@ -190,11 +191,20 @@ def pronosticar(meses: int = 12) -> pd.DataFrame:
     tabla["meses_adelante"] = ((tabla["mes"].dt.year - corte.year) * 12
                                + tabla["mes"].dt.month - corte.month)
     tabla["ultimo_mes_real"] = corte
+
+    # Paso 7 · Sumar los últimos 24 meses reales (con su meta), para dibujar historia y pronóstico juntos
+    historia = ventas[ventas["mes"] > corte - pd.DateOffset(months=24)].rename(columns={"venta_usd": "real"})
+    historia = historia.merge(metas_mensuales(), on=["serie", "mes"], how="left")
+    historia["meses_adelante"] = ((historia["mes"].dt.year - corte.year) * 12
+                                  + historia["mes"].dt.month - corte.month)       # 0 o negativo = pasado
+    historia["ultimo_mes_real"] = corte
+    tabla = pd.concat([historia, tabla], ignore_index=True)
+    tabla["tipo"] = tabla["meses_adelante"].map(lambda m: "Real" if m <= 0 else "Pronóstico")
     dims = tabla["serie"].map(dimensiones).apply(pd.Series)
     tabla = pd.concat([tabla, dims], axis=1)
-    numeros = ["pronostico", "bajo_80", "alto_80", "bajo_90", "alto_90", "bajo_95", "alto_95",
+    numeros = ["real", "pronostico", "bajo_80", "alto_80", "bajo_90", "alto_90", "bajo_95", "alto_95",
                "meta", "chronos", "ingenuo", "sigma"]
-    columnas = ["serie", "nivel", "pais", "canal", "categoria", "mes", "meses_adelante"] + numeros + ["ultimo_mes_real"]
+    columnas = ["serie", "nivel", "pais", "canal", "categoria", "tipo", "mes", "meses_adelante"] + numeros + ["ultimo_mes_real"]
     tabla = tabla[columnas].sort_values(["serie", "mes"]).reset_index(drop=True)
     tabla[numeros] = tabla[numeros].round(2)
     return tabla, ventas
@@ -207,7 +217,7 @@ def graficar(tabla: pd.DataFrame, ventas: pd.DataFrame) -> None:
     import matplotlib.pyplot as plt
 
     hist = ventas[ventas["serie"] == "Total regional"]
-    pron = tabla[tabla["serie"] == "Total regional"]
+    pron = tabla[(tabla["serie"] == "Total regional") & (tabla["tipo"] == "Pronóstico")]
     fig, ax = plt.subplots(figsize=(11, 5))
     for nivel, alfa in [(95, 0.12), (90, 0.18), (80, 0.28)]:
         ax.fill_between(pron["mes"], pron[f"bajo_{nivel}"] / 1e3, pron[f"alto_{nivel}"] / 1e3,
@@ -247,7 +257,7 @@ if __name__ == "__main__":
     graficar(tabla, ventas)
 
     # Resumen en pantalla: el total regional mes a mes, con su banda de 80 %
-    tot = tabla[tabla["serie"] == "Total regional"].set_index("mes")
+    tot = tabla[(tabla["serie"] == "Total regional") & (tabla["tipo"] == "Pronóstico")].set_index("mes")
     vista = (tot[["pronostico", "bajo_80", "alto_80"]] / 1e3).round(0).astype(int)
     meses_es = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
     vista.index = [f"{meses_es[d.month - 1]} {d.year}" for d in vista.index]
