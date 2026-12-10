@@ -156,3 +156,30 @@ Próximos 12 meses (dic-2026 a nov-2027), confianza 80 %:
 | Compra pública | 76 % | 67 | 1 de cada 10 | En riesgo |
 
 **La historia:** la región no llega por Perú (71 %; en los últimos 12 meses cumplió 71 % y su Compra pública solo 42 %). Chile y el canal Distribuidor sostienen el resultado.
+
+## 04 y 10-dic-2026 · Etapa 4 (Power BI): la página Pronóstico toma forma
+
+**Hicimos**
+- `pronosticar.py` guarda también `pronostico_powerbi.xlsx` (hojas *Pronostico* y *Senales*), con fechas en formato fecha y sin bandas negativas. Power BI lee el Excel y no el CSV, para evitar el problema de coma y punto decimal.
+- La página *Pronostico* se duplicó desde *Rentabilidad* (encabezado, navegación y botón de modo claro/oscuro) y se le quitaron los gráficos.
+- Fondos nuevos `Fondo_4_Pronostico_Claro/Oscuro_v1.png` (1920 × 1080): 4 tarjetas, *Historia, pronóstico y meta*, *¿Quién llega a la meta?*, *Venta esperada por categoría* y la leyenda fija *Cómo leer las señales*. Se cambió la imagen de los objetos *Fondo Claro* y *Fondo Oscuro* en vez de borrarlos, para que el botón de la luna siga funcionando.
+- Selectores del encabezado:
+  - **País:** se reutiliza el selector con banderas (`Selector País[Opción]`). Solo cambió la medida `Pron País`, así que no se tocó nada de las otras páginas.
+  - **Horizonte** (3, 6, 9 y 12 meses) y **Confianza** (80, 90 y 95 %): tablas nuevas `Selector Horizonte` y `Selector Confianza`, desconectadas y ordenadas por su número. Se les quitó la sincronización con las otras páginas.
+- Medidas en la carpeta *8 Pronóstico*:
+  - `Pron Venta`, `Pron Meta`, `Pron Cumplimiento`, `Pron Brecha` y `Pron Probabilidad`, que leen la tabla *Senales* según serie, horizonte y confianza.
+  - `Graf Real`, `Graf Pronóstico`, `Graf Mínimo`, `Graf Máximo` y `Graf Meta`, para el gráfico.
+- **4 tarjetas KPI**, copiadas de Rentabilidad para heredar el estilo y el color con `fx`. Total regional, 12 meses, 80 %: US$ 10.253.577 contra una meta de US$ 10.985.200, cumplimiento esperado del 93 % y "llega 2 de cada 10 veces · difícil".
+- **Gráfico *Historia, pronóstico y meta*:** líneas nativas (Real, Pronóstico y Meta con guiones) y la banda de confianza dibujada con *Barras de error → Banda de error* sobre el pronóstico.
+
+**Aprendimos**
+- El 93 % y el "2 de cada 10" no se contradicen. El primero es el escenario más probable; el segundo es cuánta parte de los futuros posibles supera la meta.
+- La confianza solo cambia el ancho de la banda. El pronóstico, el cumplimiento y la probabilidad no cambian.
+- Una coma al final del formato (`"US$" #,0,`) divide por mil: así apareció "US$ 10.985" en la tarjeta de meta.
+- Al duplicar una página, los selectores quedan sincronizados con la original. Antes de cambiarles el campo hay que desmarcar la sincronización, o el cambio se pasa a la otra página.
+
+**Pendiente (etapa 4)**
+- Tabla *¿Quién llega a la meta?*: barra con rango contra la meta, falta por mes y la probabilidad al pasar el mouse.
+- *Venta esperada por categoría*.
+- Marcadores de modo claro y oscuro propios de esta página y navegación.
+- Borrar *Página 1* y la tabla `Selector País Pron`, que quedó sin uso.

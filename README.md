@@ -26,9 +26,9 @@ Detalle en [`notebooks/01_exploracion.ipynb`](notebooks/01_exploracion.ipynb).
 |---|---|---|
 | 1 | Datos y análisis de la historia | ✅ |
 | 1b | Bóveda 2027 y cargador mensual | ✅ |
-| 2 | La competencia: Holt-Winters, SARIMA, LightGBM, ingenuo estacional y Chronos-2 | ⏳ |
-| 3 | Pronóstico de 3 a 12 meses con bandas al 80, 90 y 95 % | ⏳ |
-| 4 | Página Pronóstico en Power BI, con señales por categoría | ⏳ |
+| 2 | La competencia: Holt-Winters, SARIMA, LightGBM, ingenuo estacional y Chronos-2 | ✅ |
+| 3 | Pronóstico de 3 a 12 meses con bandas al 80, 90 y 95 % | ✅ |
+| 4 | Página Pronóstico en Power BI, con señales de meta por país y canal | 🔄 en curso |
 | 5 | Automatización mensual y alerta por correo | ⏳ |
 | 6 | Guía "Clásicos contra IA", video y post | ⏳ |
 
