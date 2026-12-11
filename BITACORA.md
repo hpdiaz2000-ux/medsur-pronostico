@@ -183,3 +183,38 @@ Próximos 12 meses (dic-2026 a nov-2027), confianza 80 %:
 - *Venta esperada por categoría*.
 - Marcadores de modo claro y oscuro propios de esta página y navegación.
 - Borrar *Página 1* y la tabla `Selector País Pron`, que quedó sin uso.
+
+## 11-dic-2026 · Etapa 4 (Power BI): la página Pronóstico completa (v31)
+
+**Hicimos**
+- **Tarjeta de probabilidad rediseñada:** muestra **20 %** con una barra que se llena y la palabra *baja / media / alta* en color (rojo, ámbar o verde). La barra es una imagen SVG que genera la medida `Pron Prob Barra` (categoría de datos *URL de imagen*), la misma técnica del globo del selector de País. La frase "llega 2 de cada 10 veces" quedó en el tooltip.
+- **¿Quién llega a la meta?:** gráfico de barras horizontales nativo, con las medidas `Quién *`.
+  - Con País = Todos muestra el total regional, los 3 países y los 3 canales. Con un país elegido muestra ese país y sus 3 canales.
+  - Color de la barra según la señal (`Quién Color` con *fx*), rango con *Barras de error* (con marcadores en los extremos) y línea constante *Meta* en 100 %.
+  - Etiqueta en la base de cada barra: "93 % faltan 61 k/mes".
+- **Venta esperada por categoría:** tabla nativa con Categoría, Últimos meses, Próximos meses, Variación (▲▼ con un decimal) y un minigráfico de *Tendencia* (`Cat Tarjeta` por mes) en el azul del pronóstico (#12239E).
+- Pruebas por país (12 meses, 80 %):
+
+| País | Cumplimiento | Probabilidad |
+|---|---|---|
+| Todos | 93 % | 20 % · baja |
+| Chile | 104 % | 65 % · alta |
+| Argentina | 95 % | 38 % · media |
+| Perú | 71 % | 0 % · baja |
+
+**Decidimos**
+- La probabilidad se muestra como porcentaje con barra, no como "X de cada 10": la frase se confundía con el 80 % de confianza.
+- Rojo, ámbar y verde quedan **solo** para la señal de meta. Las categorías no tienen meta, así que usan los colores de la historia (celeste = real, azul oscuro = pronóstico) y las flechas ▲▼ van en gris.
+- Se descartaron para categorías las columnas agrupadas (colores fuera de la regla) y la tarjeta múltiple nativa (el ancho mínimo de las tarjetas no deja ver las 5 en el recuadro).
+
+**Aprendimos**
+- El color depende del rango y no solo del porcentaje: Argentina | Compra pública (76 %) sale ámbar porque su rango es ancho y alcanza el 100 %; Argentina | Directo (84 %) sale rojo porque su rango es angosto.
+- Perú | Compra pública llega solo al 32 % de su meta: explica casi toda la brecha de Perú y, con ella, la de la región.
+- Si una medida del tooltip devuelve un valor para filas sin barra, el gráfico las muestra vacías: `Quién Orden` devuelve BLANK cuando no hay cumplimiento.
+- `HASONEVALUE(mes)` permite que una misma medida dé el total en el número y el valor mensual en la mini línea.
+- Al ordenar por una columna de texto ("▲ +11,5 %"), el orden es alfabético y no numérico.
+
+**Pendiente (etapa 4)**
+- Marcadores de modo claro y oscuro de esta página, botón de la luna y navegación (incluir *Pronóstico* en el navegador).
+- Borrar *Página 1* y la tabla `Selector País Pron`.
+- Publicar en *Mi área de trabajo* reemplazando el informe, para mantener el link público.
